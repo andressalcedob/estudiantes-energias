@@ -1,0 +1,12 @@
+# Datos reales (información personal). NO se suben al repositorio.
+*.xlsx
+*.xls
+*.csv
+
+# Archivos temporales de Excel / Office
+~$*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
