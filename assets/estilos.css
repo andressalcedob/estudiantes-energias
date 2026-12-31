@@ -39,9 +39,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;margin:0;}
 .footer{text-align:center;color:var(--muted);font-size:13px;padding:20px;border-top:1px solid var(--line);}
 
 /* ---------- Noticias ---------- */
-.noticias{display:grid;gap:14px;margin-top:14px;}
-.noticia{border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:10px;padding:16px 18px;background:var(--paper);}
-.noticia h3{font-size:18px;color:var(--ink);margin:4px 0 6px;}
-.noticia-meta{margin:0;font-size:13px;color:var(--muted);}
-.noticia-link{display:inline-block;margin-top:6px;color:var(--primary-dark);font-weight:600;text-decoration:none;}
-.noticia-link:hover{text-decoration:underline;}
+.noticias{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:14px;align-items:start;}
+.noticia .twitter-tweet{margin:0 !important;}
+.noticia blockquote.twitter-tweet{border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:10px;padding:16px 18px;background:var(--paper);}
+.noticia blockquote a{color:var(--primary-dark);font-weight:600;text-decoration:none;}
