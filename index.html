@@ -19,6 +19,7 @@
       </div>
       <nav class="nav">
         <a href="#inicio">Inicio</a>
+        <a href="#noticias">Noticias</a>
         <a href="#informacion">Información</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -31,6 +32,12 @@
       <p class="muted">Contenido pendiente: aquí irá la presentación de la página.</p>
     </section>
 
+    <section id="noticias" class="card">
+      <h2>Actualidad energética</h2>
+      <p class="muted">Noticias y opiniones sobre el sector energético.</p>
+      <div id="lista-noticias" class="noticias"></div>
+    </section>
+
     <section id="informacion" class="card">
       <h2>Información</h2>
       <p class="muted">Contenido pendiente.</p>
@@ -41,6 +48,28 @@
       <p class="muted">Contenido pendiente.</p>
     </section>
   </main>
+
+  <script src="assets/noticias.js"></script>
+  <script>
+    (function () {
+      var cont = document.getElementById('lista-noticias');
+      var lista = window.NOTICIAS || [];
+      if (!lista.length) { cont.innerHTML = '<p class="muted">Aún no hay noticias publicadas.</p>'; return; }
+      var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+      function fecha(f) { var p = f.split('-'); return parseInt(p[2],10) + ' de ' + meses[parseInt(p[1],10)-1] + ' de ' + p[0]; }
+      lista.forEach(function (n) {
+        var a = document.createElement('article'); a.className = 'noticia';
+        var meta = document.createElement('p'); meta.className = 'noticia-meta';
+        meta.textContent = fecha(n.fecha) + ' · ' + n.fuente + (n.red ? ' en ' + n.red : '');
+        var h = document.createElement('h3'); h.textContent = n.titulo;
+        a.appendChild(meta); a.appendChild(h);
+        if (n.resumen) { var r = document.createElement('p'); r.className = 'muted'; r.textContent = n.resumen; a.appendChild(r); }
+        var l = document.createElement('a'); l.href = n.enlace; l.target = '_blank'; l.rel = 'noopener'; l.className = 'noticia-link';
+        l.textContent = 'Ver publicación original →'; a.appendChild(l);
+        cont.appendChild(a);
+      });
+    })();
+  </script>
 
   <footer class="footer">
     <p>Universidad de La Guajira · Gestión Docencia y Estudiantil</p>
